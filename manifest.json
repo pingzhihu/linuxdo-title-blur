@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "linux.do Title Blur",
+  "version": "0.1.0",
+  "description": "Softly blur linux.do sticky topic titles until hover.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://linux.do/*",
+        "https://www.linux.do/*"
+      ],
+      "css": ["src/content.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

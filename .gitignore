@@ -1,0 +1,10 @@
+# Local screenshots used while tuning styles
+*.jpg
+*.jpeg
+*.png
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

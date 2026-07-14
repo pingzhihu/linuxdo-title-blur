@@ -1,0 +1,57 @@
+/* linux.do-style soft text blur: feathered, text-only, no block mask. */
+.linuxdo-title-privacy-blur-target {
+  display: inline-block;
+  margin-inline: -0.28em;
+  padding-inline: 0.28em;
+  border-radius: 999px;
+  color: var(--linuxdo-title-privacy-color, inherit) !important;
+  -webkit-text-fill-color: var(--linuxdo-title-privacy-color, currentColor) !important;
+  filter: blur(2.8px);
+  opacity: 0.78;
+  text-decoration-color: transparent !important;
+  text-shadow:
+    0 0 3.5px var(--linuxdo-title-privacy-color, currentColor),
+    0 0 7px color-mix(in srgb, var(--linuxdo-title-privacy-color, currentColor) 62%, transparent);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    black 0.22em,
+    black calc(100% - 0.22em),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    black 0.22em,
+    black calc(100% - 0.22em),
+    transparent 100%
+  );
+  transform: translateZ(0);
+  transition:
+    filter 120ms ease,
+    opacity 120ms ease,
+    text-shadow 120ms ease;
+}
+
+.linuxdo-title-privacy-blur-target:hover,
+.linuxdo-title-privacy-blur-target:focus,
+.linuxdo-title-privacy-blur-target:focus-within {
+  filter: none;
+  opacity: 1;
+  text-decoration-color: revert !important;
+  text-shadow: none;
+}
+
+@supports not (color: color-mix(in srgb, black 50%, transparent)) {
+  .linuxdo-title-privacy-blur-target {
+    text-shadow:
+      0 0 3.5px var(--linuxdo-title-privacy-color, currentColor),
+      0 0 7px var(--linuxdo-title-privacy-color, currentColor);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linuxdo-title-privacy-blur-target {
+    transition: none;
+  }
+}
