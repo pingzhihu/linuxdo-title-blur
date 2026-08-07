@@ -3,6 +3,12 @@
   "name": "linux.do Title Blur",
   "version": "0.1.0",
   "description": "Softly blur linux.do sticky topic titles until hover.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linuxdo-title-blur@example.com",
+      "strict_min_version": "109.0"
+    }
+  },
   "content_scripts": [
     {
       "matches": [

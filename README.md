@@ -27,6 +27,20 @@ The extension is intentionally minimal:
    linuxdo-title-blur
    ```
 
+## Install in Firefox
+
+Firefox 109 or later is required (Manifest V3 support).
+
+Temporary install (for development):
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…**.
+3. Select `manifest.json` in this folder.
+
+The temporary add-on is removed when Firefox restarts. For a permanent install, the extension must be signed by [addons.mozilla.org](https://addons.mozilla.org/); the `browser_specific_settings.gecko.id` in `manifest.json` is required for that.
+
+Note: Firefox may ask you to grant the extension access to linux.do. If the blur does not appear, open the extension's **Permissions** settings and allow access to `linux.do`.
+
 ## Verify
 
 1. Open a linux.do topic page, such as `https://linux.do/t/...`.
@@ -49,13 +63,18 @@ The sticky title detection logic is in `src/content.js`. If linux.do changes its
 
 ## Browser support
 
-Recommended:
+Supported:
 
 - Chrome
 - Microsoft Edge
 - Other recent Chromium-based browsers
+- Firefox 109+ (see install notes above)
 
-Firefox may work, but Chrome/Edge are the primary tested targets. Safari requires packaging as a Safari Web Extension.
+Safari requires packaging as a Safari Web Extension via Xcode's `safari-web-extension-converter`. Mobile browsers are not supported: the reveal interaction relies on hover, which does not exist on touch screens.
+
+## Links
+
+- [linux.do](https://linux.do/) — the community this extension is built for
 
 ## Disclaimer
 
