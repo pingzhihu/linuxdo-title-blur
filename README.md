@@ -51,6 +51,16 @@ Note: Firefox may ask you to grant the extension access to linux.do. If the blur
 
 Also check that regular topic list titles, search results, notification items, and the main topic title are not blurred.
 
+Repeat with a wide browser window: a centered header title must still blur even when it is more than 420 CSS pixels from the left edge. After updating the code, reload the extension on the extensions page and refresh the linux.do tab.
+
+Run detection regression tests with Node.js (no dependencies):
+
+```sh
+node --test tests/content.test.cjs
+```
+
+These tests use simulated layout measurements; the visual effect still requires the browser checks above.
+
 ## Tuning
 
 The visual effect is defined in `src/content.css`:

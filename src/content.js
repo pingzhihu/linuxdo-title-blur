@@ -2,7 +2,6 @@
   const TARGET_CLASS = 'linuxdo-title-privacy-blur-target';
   const WRAPPER_CLASS = 'linuxdo-title-privacy-blur-text';
   const TOP_LIMIT = 90;
-  const LEFT_LIMIT = 420;
   const URL_CHECK_INTERVAL_MS = 500;
 
   let scheduled = false;
@@ -33,14 +32,15 @@
     return rect.width > 0 && rect.height > 0;
   }
 
-  function isNearTopLeft(element) {
+  function isNearTop(element) {
     const rect = element.getBoundingClientRect();
 
+    // Centered site headers move right on wide windows; their x position
+    // does not determine whether they contain the sticky topic title.
     return (
       rect.top >= 0 &&
       rect.top <= TOP_LIMIT &&
-      rect.left >= 0 &&
-      rect.left <= LEFT_LIMIT
+      rect.left >= 0
     );
   }
 
@@ -68,7 +68,7 @@
     return (
       hasUsefulText(element) &&
       isVisible(element) &&
-      isNearTopLeft(element) &&
+      isNearTop(element) &&
       isHeaderLike(element) &&
       Boolean(getTopicLink(element))
     );
